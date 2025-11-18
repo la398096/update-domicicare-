@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOMICICARE | Outstanding Care Beyond Compare</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for layout, fonts, and scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: theme('colors.charcoal');
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom scrollbar for aesthetics */
+        body::-webkit-scrollbar { width: 8px; }
+        body::-webkit-scrollbar-track { background: theme('colors.cream-soft'); }
+        body::-webkit-scrollbar-thumb { background: theme('colors.emerald-deep'); border-radius: 4px; }
+
+        /* Custom style for the mobile-friendly navigation link (to match the professional look) */
+        .nav-link, .mobile-nav-link {
+            padding: 0.5rem 0;
+            font-weight: 500;
+            color: theme('colors.charcoal');
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover, .mobile-nav-link:hover {
+            color: theme('colors.emerald-deep');
+        }
+        .mobile-nav-link {
+            display: block;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            text-align: left;
+        }
+    </style>
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'emerald-deep': '#043B2E',
+                        'cream-soft': '#F5F3ED',
+                        'charcoal': '#2B2B2B',
+                        'neutral-white': '#FFFFFF',
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04)',
+                        'premium': '0 10px 30px rgba(4, 59, 46, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-neutral-white min-h-screen flex flex-col">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-neutral-white shadow-lg/50 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo/Brand Name -->
+                <div class="flex-shrink-0">
+                    <!-- Adjusted logo size for better mobile fit -->
+                    <a href="#home" onclick="navigate('home')">
+                        <img src="https://i.ibb.co.com/Y7VLzCCw/2.png" alt="DOMICICARE Logo" class="h-10 w-auto" onerror="this.onerror=null;this.src='https://placehold.co/150x40/043B2E/FFFFFF?text=DOMICICARE';" />
+                    </a>
+                </div>
+                <!-- Desktop Nav Links -->
+                <div class="hidden md:flex space-x-8 items-center text-sm">
+                    <a href="#home" class="nav-link" onclick="navigate('home')">Home</a>
+                    <a href="#about" class="nav-link" onclick="navigate('about')">About Us</a>
+                    <a href="#services" class="nav-link" onclick="navigate('services')">Services</a>
+                    <a href="#careers" class="nav-link" onclick="navigate('careers')">Careers</a>
+                    <a href="#resources" class="nav-link" onclick="navigate('resources')">Resources</a>
+                    <a href="#contact" class="nav-link" onclick="navigate('contact')">Contact</a>
+                    <a href="#contact" onclick="navigate('contact')" class="px-5 py-2 text-sm font-semibold rounded-full bg-emerald-deep text-neutral-white shadow-md shadow-emerald-deep/30 hover:bg-emerald-deep/90 transition duration-300">
+                        Request Assessment
+                    </a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" aria-label="Toggle menu" class="text-charcoal hover:text-emerald-deep p-2 rounded-lg transition duration-200 focus:ring-2 focus:ring-emerald-deep">
+                        <!-- Icon for Mobile Menu -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-soft/95 shadow-inner pb-4 absolute w-full top-20">
+            <div class="px-4 pt-2 pb-3 space-y-1 sm:px-6">
+                <a href="#home" class="mobile-nav-link" onclick="navigate('home')">Home</a>
+                <a href="#about" class="mobile-nav-link" onclick="navigate('about')">About Us</a>
+                <a href="#services" class="mobile-nav-link" onclick="navigate('services')">Services</a>
+                <a href="#careers" class="mobile-nav-link" onclick="navigate('careers')">Careers</a>
+                <a href="#resources" class="mobile-nav-link" onclick="navigate('resources')">Resources</a>
+                <a href="#contact" class="mobile-nav-link" onclick="navigate('contact')">Contact</a>
+                <a href="#contact" onclick="navigate('contact')" class="mt-4 w-full text-center px-5 py-3 text-base font-semibold rounded-full bg-emerald-deep text-neutral-white shadow-md hover:bg-emerald-deep/90 transition duration-300">
+                    Request Assessment
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow">
+        <!-- Page View Container -->
+        <div id="page-content">
+            <!-- Content will be injected here by JavaScript based on hash -->
+        </div>
+    </main>
+
+    <!-- Global CTA Footer -->
+    <section class="bg-cream-soft py-12 md:py-16 mt-12">
+        <div class="max-w-4xl mx-auto text-center px-4">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-charcoal leading-snug mb-6 font-display">
+                Your Loved One Deserves Comfort & Dignity at Home.
+            </h2>
+            <p class="text-base text-charcoal/80 mb-8 max-w-2xl mx-auto">
+                Ready to find outstanding care tailored to your family's unique needs? Contact us today.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="#contact" onclick="navigate('contact')" class="px-6 py-3 text-base font-bold rounded-full bg-emerald-deep text-neutral-white shadow-xl shadow-emerald-deep/40 hover:bg-emerald-deep/90 transition duration-300">
+                    Request In Home Assessment
+                </a>
+                <a href="tel:8032239110" class="px-6 py-3 text-base font-bold rounded-full border-2 border-emerald-deep text-emerald-deep hover:bg-emerald-deep/10 transition duration-300">
+                    Call (803) 223-9110
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-cream-soft py-10 md:py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2 md:col-span-1">
+                    <!-- Logo and Tagline -->
+                    <a href="#home" onclick="navigate('home')">
+                        <img src="https://i.ibb.co.com/qLKbNxfp/update-horizontal-logo-01-01.png" alt="DOMICICARE Logo" class="h-8 w-auto mb-3" onerror="this.onerror=null;this.src='https://placehold.co/200x30/043B2E/FFFFFF?text=DOMICICARE';" />
+                    </a>
+                    <p class="text-xs sm:text-sm">Empowering families, uplifting lives, and delivering care where it matters most — at home.</p>
+                </div>
+                <div>
+                    <h5 class="text-base font-semibold mb-3">Quick Links</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" onclick="navigate('home')" class="hover:text-emerald-deep transition duration-200">Home</a></li>
+                        <li><a href="#about" onclick="navigate('about')" class="hover:text-emerald-deep transition duration-200">About Us</a></li>
+                        <li><a href="#services" onclick="navigate('services')" class="hover:text-emerald-deep transition duration-200">Services</a></li>
+                        <li><a href="#careers" onclick="navigate('careers')" class="hover:text-emerald-deep transition duration-200">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-base font-semibold mb-3">Contact</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="tel:8032239110" class="hover:text-emerald-deep transition duration-200">(803) 223-9110</a></li>
+                        <li><a href="mailto:info@domicicare.com" class="hover:text-emerald-deep transition duration-200">info@domicicare.com</a></li>
+                        <li>9600 Two Notch Road, Suite 5 Columbia, SC 29223</li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-base font-semibold mb-3">Service Area</h5>
+                    <p class="text-sm">Serving the Midlands of South Carolina with outstanding care.</p>
+                    <p class="text-xs mt-2 text-cream-soft/70">Richland, Lexington, Fairfield, Kershaw, Lee, Sumter, Calhoun, Newberry.</p>
+                </div>
+            </div>
+            <div class="border-t border-cream-soft/20 pt-6 text-center text-xs sm:text-sm">
+                &copy; <span id="current-year"></span> DOMICICARE. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Routing, Mobile Menu, and Content Generation -->
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // --- FAQ Data (New Requirement) ---
+        const faqData = [
+            { q: "What is Domicicare and what services do you provide?", a: "Domicicare is a compassionate in-home care provider specializing in non medical support. We assist with daily activities, companionship, home management, and personalized care plans tailored to ensure dignity and independence at home." },
+            { q: "How is non medical in home care different from home health care?", a: "Non medical in home care (like Domicicare provides) focuses on activities of daily living (ADLs), companionship, and household support. Home health care is provided by licensed medical professionals (nurses, therapists) for skilled medical treatments and rehabilitation." },
+            { q: "Who can benefit from Domicicare’s services?", a: "Our services benefit seniors, individuals recovering from surgery or illness (post hospital support), people with chronic conditions, and family caregivers needing respite, all of whom require assistance to live safely and comfortably at home." },
+            { q: "What areas do you currently serve?", a: "We proudly serve the Midlands of South Carolina, including Richland, Lexington, Fairfield, Kershaw, Lee, Sumter, Calhoun, and Newberry counties." },
+            { q: "What types of non medical care do you offer?", a: "We offer Companionship, Personal Care Assistance, Meal Preparation, Light Housekeeping, Errand Assistance, Medication Reminders, Dementia Support, Respite Care, Post Hospital Support, and Safety & Wellness Monitoring." },
+            { q: "How quickly can services begin after an initial inquiry?", a: "Once the complimentary in home assessment is complete and the care plan is finalized, services can often begin within 24 to 48 hours, depending on scheduling and urgency." },
+            { q: "Do you accept insurance, Medicaid, or private pay?", a: "We primarily accept private pay. We recommend checking with your Long Term Care (LTC) insurance provider to see if our services are covered. We currently do not accept Medicaid." },
+            { q: "Are your caregivers trained and background checked?", a: "Yes. All Domicicare caregivers undergo rigorous background checks, reference checks, and comprehensive training in areas including dementia support, safety protocols, and first aid. Continuous education is mandatory." },
+        ];
+        
+        // --- Utility Functions ---
+
+        // Function to create an SVG icon (using Lucide style for aesthetics)
+        function getIconSVG(name, size = 24, strokeWidth = 2) {
+            const icons = {
+                // Services Icons
+                "heart": `<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>`,
+                "handshake": `<path d="m12 15-4-4"/><path d="m17 11 4 4"/><path d="M19 9a2 2 0 0 1 1-1.72l-.34-2.12a1 1 0 0 0-.8-1.04l-2.09-.34a2 2 0 0 0-1.72-1h-6a2 2 0 0 0-1.72 1l-2.09.34a1 1 0 0 0-.8 1.04L4 7.28A2 2 0 0 1 5 9"/><path d="M5 13a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2"/>`,
+                "user-check": `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/>`,
+                "soup": `<path d="M12 21a9 9 0 0 0 9-9c0-6-4-8-9-8s-9 2-9 8a9 9 0 0 0 9 9Z"/><path d="M8 12h8"/><path d="M8 16h8"/>`,
+                "house": `<path d="M12 19V9M5 12l7-7 7 7M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7M19 9v7"/><rect x="10" y="10" width="4" height="4" rx="1"/>`,
+                "pill": `<path d="m12 16 5-5"/><path d="M12 12 7 7"/><path d="m10 10-2.82 2.82c-.85.85-2.22 1.4-3.56 1.4A4.99 4.99 0 0 1 1.04 12c.57-1.34 1.12-2.71 1.97-3.56L6 6"/><path d="m22 13-2.82 2.82c-.85.85-2.22 1.4-3.56 1.4a4.99 4.99 0 0 1-4.99-4.99c0-1.34.55-2.71 1.4-3.56L18 2"/>`,
+                "car": `<path d="m10 17-2 2-2-2"/><path d="M18 17-2 2-2-2"/><path d="m21 8-2 2h-6L9 8h6l-3 4-3-4-3 4"/><rect x="3" y="10" width="18" height="6" rx="2"/>`,
+                "users": `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`,
+                "shield": `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>`,
+                "monitor": `<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>`,
+                "briefcase-medical": `<rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/>`,
+                "calendar-check": `<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 14l2 2 4-4"/>`,
+
+                // Other Icons
+                "map": `<polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>`,
+                "mail": `<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>`,
+                "phone": `<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-3.67-2.94A18.5 18.5 0 0 1 2 9V7a2 2 0 0 1 2-2h3.5L10 8.5 7.5 11 10 13.5 13 11 16 13.5 19.5 10 22 12.5z"/>`,
+                "map-pin": `<path d="M12 21.7c-3.1-3.5-6-6.4-6-9.7A6 6 0 0 1 12 6a6 6 0 0 1 6 6c0 3.3-2.9 6.2-6 9.7z"/><circle cx="12" cy="12" r="2"/>`,
+                "star": `<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>`,
+            };
+            const iconPath = icons[name] || icons["star"]; // Default to star
+            return `
+                <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">
+                    ${iconPath}
+                </svg>
+            `;
+        }
+
+        function renderServiceCard(title, description, icon, hashId) {
+            // Updated card layout for better mobile stacking and visibility
+            return `
+                <a href="#services${hashId}" onclick="navigate('services');" class="group p-5 bg-neutral-white rounded-xl shadow-soft hover:shadow-premium border border-cream-soft transition duration-300 transform hover:-translate-y-1">
+                    <div class="text-emerald-deep mb-3 w-10 h-10 flex items-center justify-center bg-cream-soft rounded-full transition duration-300 group-hover:bg-emerald-deep/10">
+                        ${icon}
+                    </div>
+                    <h3 class="text-lg font-bold text-charcoal mb-1 font-display">${title}</h3>
+                    <p class="text-charcoal/70 text-sm">${description}</p>
+                </a>
+            `;
+        }
+
+        function renderDetailCard(title, description, icon, id) {
+            // Detailed card style
+            return `
+                <div id="${id}" class="p-6 bg-cream-soft rounded-xl shadow-soft border-l-4 border-emerald-deep">
+                    <div class="flex items-start space-x-4 mb-3">
+                        <div class="text-emerald-deep flex-shrink-0 mt-1">${icon}</div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-charcoal font-display">${title}</h3>
+                    </div>
+                    <p class="text-charcoal/80 text-base">${description}</p>
+                </div>
+            `;
+        }
+
+        function renderResourceCategory(category, links) {
+            return `
+                <div>
+                    <h2 class="text-3xl font-bold text-emerald-deep mb-6 font-display text-center sm:text-left">${category}</h2>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${links.map(link => `
+                            <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="block p-5 bg-cream-soft rounded-xl shadow-soft hover:shadow-md transition duration-300 hover:bg-emerald-deep/5">
+                                <p class="font-semibold text-lg text-charcoal">${link.title}</p>
+                                <p class="text-sm text-emerald-deep mt-1 flex items-center space-x-1">
+                                    <span>View Resource</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                </p>
+                            </a>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderFAQItem(q, a, index) {
+            const id = `faq-item-${index}`;
+            return `
+                <div class="border-b border-cream-soft/80 py-4 last:border-b-0">
+                    <button class="flex justify-between items-start w-full text-left font-semibold text-base sm:text-lg text-charcoal focus:outline-none transition duration-300 hover:text-emerald-deep group" onclick="toggleFAQ('${id}')">
+                        <span class="font-display">${q}</span>
+                        <span id="icon-${id}" class="text-emerald-deep text-2xl transform transition-transform duration-300 flex-shrink-0 ml-4 group-[.is-open]:rotate-45">+</span>
+                    </button>
+                    <!-- Use max-height for smoother transition when CSS is allowed, here using hidden/show -->
+                    <div id="${id}" class="text-charcoal/80 text-sm sm:text-base mt-2 pr-4 hidden">
+                        <p>${a}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleFAQ(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById(`icon-${id}`);
+            const parent = content.closest('div');
+            
+            const isHidden = content.classList.contains('hidden');
+
+            // Close all others first
+            document.querySelectorAll('[id^="faq-item-"]').forEach((item, index) => {
+                const itemId = `faq-item-${index}`;
+                const otherContent = document.getElementById(itemId);
+                const otherIcon = document.getElementById(`icon-${itemId}`);
+                const otherParent = otherContent.closest('div');
+
+                if (itemId !== id && !otherContent.classList.contains('hidden')) {
+                    otherContent.classList.add('hidden');
+                    otherIcon.textContent = '+';
+                    otherParent.classList.remove('is-open');
+                }
+            });
+
+            if (isHidden) {
+                content.classList.remove('hidden');
+                icon.textContent = '\u2212'; // Minus sign
+                parent.classList.add('is-open');
+            } else {
+                content.classList.add('hidden');
+                icon.textContent = '+';
+                parent.classList.remove('is-open');
+            }
+        }
+
+
+        // --- Page Content Templates ---
+
+        const pageTemplates = {
+            'home': `
+                <!-- Hero Section (Optimized for mobile: text on top) -->
+                <section class="bg-cream-soft pt-10 md:pt-16 pb-16 md:pb-20 overflow-hidden">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                        <!-- Text Content -->
+                        <div class="order-2 md:order-1 text-center md:text-left">
+                            
+                            <h1 class="text-4xl sm:text-6xl font-extrabold text-charcoal leading-tight mb-4 font-display">
+                                Outstanding 
+                            </h1>
+                            <h1 class="text-4xl sm:text-6xl font-extrabold text-charcoal leading-tight mb-4 font-display">
+                                Care Beyond
+                            </h1>
+                               <h1 class="text-4xl sm:text-6xl font-extrabold text-charcoal leading-tight mb-4 font-display">
+                                Compare.
+                            </h1>
+                            <p class="text-base sm:text-xl text-charcoal/80 mb-8">
+                                We are committed to providing outstanding, personalized non medical care that honors the dignity, independence, and safety of you or your loved one — all within the comfort of home.
+                            </p>
+                            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center md:justify-start">
+                                <a href="#contact" onclick="navigate('contact')" class="px-6 py-3 text-base font-bold rounded-xl bg-emerald-deep text-neutral-white shadow-premium hover:bg-emerald-deep/90 transition duration-300 transform hover:scale-[1.02]">
+                                    Request In Home Assessment
+                                </a>
+                                <a href="tel:8032239110" class="px-6 py-3 text-base font-bold rounded-xl border-2 border-emerald-deep text-emerald-deep hover:bg-emerald-deep/10 transition duration-300">
+                                    Call (803) 223-9110
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Emotional Imagery Placeholder -->
+                        <div class="relative h-64 sm:h-80 md:h-96 rounded-3xl overflow-hidden shadow-2xl shadow-emerald-deep/30 order-1 md:order-2">
+                            <!-- Image Placeholder: Diverse Caregiver and Senior Interaction -->
+                           <img src="https://i.ibb.co.com/MK3ZKMF/Untitled-1-Recovered.jpg" alt="Caregiver assisting elderly woman at home" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/F5F3ED/043B2E?text=Compassionate+Home+Care';" />
+                            <div class="absolute inset-0 bg-emerald-deep/10"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Mission & Assessment Section -->
+                <section class="py-16 md:py-20 bg-neutral-white">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                        <!-- Image Placeholder for Mission -->
+                        <div class="relative h-64 sm:h-80 rounded-3xl overflow-hidden shadow-xl shadow-charcoal/20 order-2 md:order-1">
+                           <img src="https://i.ibb.co.com/x8H0RT1q/2.png" alt="Domicicare Mission Graphic" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/043B2E/FFFFFF?text=Our+Mission+Vision';" />
+                        </div>
+                        <!-- Text Content -->
+                        <div class="md:text-left text-center order-1 md:order-2">
+                            <h2 class="text-3xl sm:text-4xl font-bold text-emerald-deep mb-4 font-display">Empowering families, uplifting lives.</h2>
+                            <p class="text-lg text-charcoal max-w-4xl mx-auto mb-8">
+                                At Domicicare, we understand that care is personal. We begin with a personalized care plan tailored to each person’s unique needs, routines and preferences, ensuring seamless integration of our services into their daily life.
+                            </p>
+                            <div class="inline-block p-4 bg-cream-soft border-l-4 border-emerald-deep rounded-xl shadow-soft transition duration-300 hover:shadow-premium">
+                                <p class="text-xl font-semibold text-charcoal">
+                                    Complimentary In Home Assessment
+                                </p>
+                                <p class="text-sm text-charcoal/70 mt-1">
+                                    Let's build a care plan that fits perfectly.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Highlighted Services Preview (Mobile-Optimized Grid) -->
+                <section class="py-16 md:py-20 bg-cream-soft">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-charcoal text-center mb-8 font-display">Services That Define Outstanding Care</h2>
+                        
+                        <!-- New Visual for Services Section (Responsive Image) -->
+                        <div class="w-full h-48 sm:h-64 rounded-xl overflow-hidden mb-12 shadow-2xl shadow-charcoal/10">
+                           <img class="w-full h-full object-cover" src="https://i.ibb.co.com/mV2k8JMc/Screenshot-2025-11-16-180056.jpg" alt="Service overview graphic" onerror="this.onerror=null;this.src='https://placehold.co/1200x400/F5F3ED/043B2E?text=Comprehensive+Care+Services';" />
+                        </div>
+
+                        <!-- Service Grid: 2 columns on mobile, 3 on tablet, 4 on desktop -->
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                            ${renderServiceCard('Companionship', 'Emotional support and engaging activities.', getIconSVG('heart', 32, 1.5), '#companionship')}
+                            ${renderServiceCard('Personal Care', 'Aiding with bathing, dressing, and mobility.', getIconSVG('user-check', 32, 1.5), '#personal-care')}
+                            ${renderServiceCard('Meal Preparation', 'Nutritious, personalized meals.', getIconSVG('soup', 32, 1.5), '#meal-prep')}
+                            ${renderServiceCard('Light Housekeeping', 'Tidying, laundry, and maintaining a clean home.', getIconSVG('house', 32, 1.5), '#housekeeping')}
+                            ${renderServiceCard('Medication Reminders', 'Ensuring timely and correct medication adherence.', getIconSVG('pill', 32, 1.5), '#medication')}
+                            ${renderServiceCard('Errand Assistance', 'Safe travel to appointments and grocery runs.', getIconSVG('car', 32, 1.5), '#errands')}
+                            ${renderServiceCard('Dementia Support', 'Specialized, patient care for cognitive needs.', getIconSVG('shield', 32, 1.5), '#dementia')}
+                            ${renderServiceCard('Respite Care', 'Short term relief for family caregivers.', getIconSVG('users', 32, 1.5), '#respite')}
+                        </div>
+                        <div class="text-center mt-10">
+                            <a href="#services" onclick="navigate('services')" class="inline-block px-6 py-3 text-base font-semibold rounded-full border-2 border-emerald-deep text-emerald-deep hover:bg-emerald-deep/10 transition duration-300">
+                                View All Services
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ Section (New) -->
+                <section class="py-16 md:py-20 bg-neutral-white">
+                    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-charcoal text-center mb-8 font-display">Frequently Asked Questions</h2>
+                        <div class="bg-cream-soft p-5 sm:p-8 rounded-2xl shadow-premium border border-emerald-deep/10">
+                            ${faqData.map((item, index) => renderFAQItem(item.q, item.a, index)).join('')}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Service Area Coverage Map -->
+                <section class="py-16 md:py-20 bg-neutral-white">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8 md:gap-12 items-start">
+                        <div class="md:col-span-2">
+                            <h2 class="text-3xl sm:text-4xl font-bold text-charcoal mb-6 font-display text-center md:text-left">Our Service Area: The Heart of South Carolina</h2>
+                            <p class="text-base sm:text-lg text-charcoal/80 mb-6 text-center md:text-left">
+                                DOMICICARE proudly serves families across the Midlands of South Carolina. Our committed team ensures that high quality, reliable care is accessible right in your community.
+                            </p>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm sm:text-base font-medium">
+                                ${['Richland', 'Lexington', 'Fairfield', 'Kershaw', 'Lee', 'Sumter', 'Calhoun', 'Newberry'].map(county => `
+                                    <div class="flex items-center space-x-2 p-2 bg-cream-soft rounded-lg shadow-inner">
+                                        ${getIconSVG('map-pin', 20, 1.5)}
+                                        <span class="text-charcoal">${county} County</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div class="relative h-64 rounded-2xl overflow-hidden shadow-2xl shadow-charcoal/20 bg-charcoal order-first md:order-last">
+                            <img src="https://i.ibb.co.com/ZzNkWL7Y/Screenshot-2025-11-16-165306.jpg" alt="Map of South Carolina Midlands service area" class="w-full h-full object-cover opacity-70" onerror="this.onerror=null;this.src='https://placehold.co/800x600/2B2B2B/FFFFFF?text=SC+Midlands+Map';" />
+                        </div>
+                    </div>
+                </section>
+            `,
+            'about': `
+                <section class="bg-cream-soft pt-16 pb-16 md:pt-20 md:pb-20">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <h1 class="text-4xl sm:text-5xl font-extrabold text-charcoal text-center mb-4 font-display">Why Choose DOMICICARE?</h1>
+                        <p class="text-lg text-emerald-deep text-center mb-12 max-w-4xl mx-auto font-semibold">
+                            Outstanding care beyond compare.
+                        </p>
+
+                        <!-- Caregiver / Why Choose Us Section -->
+                        <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center mb-20">
+                            <!-- Text Block with Shadow (Moved to top on mobile for flow) -->
+                            <div class="bg-neutral-white p-6 sm:p-10 rounded-3xl shadow-premium border border-emerald-deep/10 order-1">
+                                <h2 class="text-3xl font-bold text-charcoal mb-4 font-display">
+                                    Empowering families, uplifting lives.
+                                </h2>
+                                <h3 class="text-xl font-bold text-emerald-deep mb-6 font-display">
+                                    Compassionate. Experienced. Committed to You.
+                                </h3>
+                                <div class="max-w-5xl mx-auto text-base space-y-4">
+                                    <p class="text-charcoal/80 leading-relaxed">
+                                        At Domicicare, we recognize that the quality of our care is a direct reflection of the quality of our caregivers. We don't just hire staff; we look for individuals who embody genuine compassion and dedication. Our caregivers are more than trained professionals; they are often people who have cared for their own loved ones and truly understand the emotional journey families face.
+                                    </p>
+                                    <p class="text-charcoal/80 leading-relaxed">
+                                        We are committed to fostering a supportive environment for our team. We invest heavily in their continuous growth, well being, and education, providing advanced training in areas like dementia support and post operative care. We believe that when caregivers feel supported and valued, they are empowered to provide outstanding, dignified, and compassionate care.
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- Image Block -->
+                            <div class="relative h-72 sm:h-96 rounded-3xl overflow-hidden shadow-2xl shadow-emerald-deep/30 order-2">
+                                <!-- Image Placeholder: Caregiver Focus/Training -->
+                               <img src="https://i.ibb.co.com/8L3Nfhb1/Untitled-1-Recovered.jpg" alt="Caregiver smiling with client" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/F5F3ED/043B2E?text=Trained+Caregivers';" />
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-10">
+                            <a href="#contact" onclick="navigate('contact')" class="inline-block px-6 py-3 text-base font-bold rounded-full bg-emerald-deep text-neutral-white shadow-xl shadow-emerald-deep/40 hover:bg-emerald-deep/90 transition duration-300">
+                                Schedule your complimentary, no obligation assessment to discuss your family's unique needs.
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            `,
+            'services': `
+                <section class="bg-neutral-white pt-16 pb-16 md:pt-20 md:pb-20">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <h1 class="text-4xl sm:text-5xl font-extrabold text-charcoal text-center mb-4 font-display">Our Comprehensive Care Services</h1>
+                        <p class="text-lg text-charcoal/70 text-center mb-12 max-w-4xl mx-auto">
+                            Tailored support that evolves with your needs, ensuring comfort, safety, and independence at every stage.
+                        </p>
+
+                        <!-- Visual for Service Details -->
+                        <div class="relative h-48 sm:h-64 rounded-xl overflow-hidden mb-12 shadow-2xl shadow-emerald-deep/20">
+                            <img class="w-full h-full object-cover" src="https://i.ibb.co.com/27PbSwM6/d4a1f48f-9fd5-464c-804b-68ca29b29e0e.jpg" alt="Caregiver reading to client" onerror="this.onerror=null;this.src='https://placehold.co/1200x400/043B2E/FFFFFF?text=Customized+Care+Plans';" />
+                        </div>
+
+
+                        <!-- Service Detail Grid: 2 columns on mobile, 3 on tablet/desktop -->
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                            ${renderDetailCard('Companionship & Emotional Support', 'Providing engaging conversation, mental stimulation, social activities, reading, and dedicated time to prevent isolation and uplift spirits.', getIconSVG('heart', 36), 'companionship')}
+                            ${renderDetailCard('Personal Care Assistance', 'Sensitive and dignified help with daily hygiene, including bathing, dressing, grooming, toileting, and safe mobility assistance.', getIconSVG('user-check', 36), 'personal-care')}
+                            ${renderDetailCard('Meal Preparation & Nutrition', 'Planning, shopping for, and preparing balanced, dietary compliant, and delicious meals, including assistance with feeding when required.', getIconSVG('soup', 36), 'meal-prep')}
+                            ${renderDetailCard('Light Housekeeping & Home Management', 'Maintaining a safe and tidy living environment, including light cleaning, laundry, linen changes, and organizing essential spaces.', getIconSVG('house', 36), 'housekeeping')}
+                            ${renderDetailCard('Medication Reminders', 'Ensuring prescribed medications are taken at the correct time and dosage, clearly documenting adherence.', getIconSVG('pill', 36), 'medication')}
+                            ${renderDetailCard('Errand Assistance', 
+                                'Prescription Pick Up, Grocery Shopping, Mail & Packages, and support with personal errands.', 
+                                getIconSVG('car', 36), 'errands')}
+                            
+                            ${renderDetailCard('Dementia & Cognitive Support', 'Specialized, patient focused care employing strategies for memory loss, confusion, behavioral changes, and maintaining a comforting routine.', getIconSVG('shield', 36), 'dementia')}
+                            ${renderDetailCard('Post Hospital Recovery Support', 'Short term transitional care to ensure a smooth and safe recovery at home following a surgery or hospital stay, following discharge instructions.', getIconSVG('briefcase-medical', 36), 'post-hospital')}
+                            ${renderDetailCard('Respite Care', 'Temporary, short term relief care for primary family caregivers, allowing them time to rest, recharge, or attend to personal needs with peace of mind.', getIconSVG('users', 36), 'respite')}
+                            ${renderDetailCard('Safety & Wellness Monitoring', 'Proactive observation of health and behavior changes, and implementing non intrusive safety measures.', getIconSVG('monitor', 36), 'safety')}
+                            ${renderDetailCard('Administrative Support', 'Help with managing appointments, coordinating with medical providers, organizing mail, and maintaining a clear daily schedule.', getIconSVG('calendar-check', 36), 'scheduling')}
+                        </div>
+
+                        <!-- Care Plans Section (Updated with Image) -->
+                        <div class="mt-16 pt-8 border-t border-cream-soft grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                               <!-- Care Plans Image -->
+                            <div class="relative h-64 sm:h-72 rounded-3xl overflow-hidden shadow-2xl shadow-charcoal/20 order-2 md:order-1">
+                                <img class="w-full h-full object-cover" src="https://i.ibb.co.com/6JytDzzs/d4a1f48f-9fd5-464c-804b-68ca29b29e0e.jpg" alt="Flexible care plans" onerror="this.onerror=null;this.src='https://placehold.co/800x600/F5F3ED/043B2E?text=Flexible+Care';" />
+                            </div>
+                            <!-- Care Plans List -->
+                            <div class="order-1 md:order-2">
+                                <h2 class="text-3xl sm:text-4xl font-bold text-emerald-deep text-center md:text-left mb-6 font-display">Flexible Care Plans</h2>
+                                <div class="grid sm:grid-cols-2 gap-6 text-center md:text-left">
+                                    <div class="p-4 bg-cream-soft rounded-xl shadow-soft">
+                                        <h3 class="text-xl font-semibold mb-1 text-charcoal font-display">Hourly Care</h3>
+                                        <p class="text-charcoal/70 text-sm">As needed support, perfect for scheduled visits and check ins.</p>
+                                    </div>
+                                    <div class="p-4 bg-cream-soft rounded-xl shadow-soft">
+                                        <h3 class="text-xl font-semibold mb-1 text-charcoal font-display">Overnight Care</h3>
+                                        <p class="text-charcoal/70 text-sm">Dedicated caregiver presence throughout the night for safety and assistance.</p>
+                                    </div>
+                                    <div class="p-4 bg-cream-soft rounded-xl shadow-soft">
+                                        <h3 class="text-xl font-semibold mb-1 text-charcoal font-display">24/7 Care</h3>
+                                        <p class="text-charcoal/70 text-sm">Continuous, round the clock staffing for complex or intensive needs.</p>
+                                    </div>
+                                    <div class="p-4 bg-cream-soft rounded-xl shadow-soft">
+                                        <h3 class="text-xl font-semibold mb-1 text-charcoal font-display">Live In Care</h3>
+                                        <p class="text-charcoal/70 text-sm">A dedicated caregiver residing in the home for comprehensive support.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `,
+            'careers': `
+                <section class="bg-cream-soft pt-16 pb-16 md:pt-20 md:pb-20">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <!-- Banner Message -->
+                        <div class="bg-emerald-deep p-8 sm:p-12 rounded-3xl text-center shadow-xl shadow-emerald-deep/30 mb-12">
+                            <h1 class="text-4xl sm:text-5xl font-extrabold text-neutral-white mb-2 font-display">
+                                Join the Heart of DOMICICARE
+                            </h1>
+                            <p class="text-lg text-cream-soft">
+                                Start a career where your compassion changes lives every day.
+                            </p>
+                        </div>
+
+                        <!-- Culture and Benefits -->
+                        <div class="grid md:grid-cols-2 gap-8 md:gap-12 mb-16 items-start">
+                            <div>
+                                <h2 class="text-3xl font-bold text-charcoal mb-4 font-display">A Culture of Support and Meaning</h2>
+                                <p class="text-base text-charcoal/80 mb-4">
+                                    We believe that providing dignified care is meaningful work. At DOMICICARE, you are valued as a professional and as a person. Our culture is built on mutual respect, ensuring every team member feels supported, uplifted, and recognized for their commitment.
+                                </p>
+                                <p class="text-base text-charcoal/80">
+                                    Join us in delivering outstanding care beyond compare, working within a truly supportive environment focused on compassion and integrity.
+                                </p>
+                            </div>
+                            <div class="bg-neutral-white p-6 rounded-2xl shadow-soft border border-cream-soft">
+                                <h3 class="text-2xl font-bold text-emerald-deep mb-4 font-display">Benefits & Support</h3>
+                                <ul class="space-y-3 text-base text-charcoal">
+                                    <li class="flex items-center space-x-3"><span class="text-emerald-deep font-bold text-xl">&check;</span><span>Flexible Scheduling to fit your life.</span></li>
+                                    <li class="flex items-center space-x-3"><span class="text-emerald-deep font-bold text-xl">&check;</span><span>Ongoing Professional Training and Education.</span></li>
+                                    <li class="flex items-center space-x-3"><span class="text-emerald-deep font-bold text-xl">&check;</span><span>Supportive, hands on management team.</span></li>
+                                    <li class="flex items-center space-x-3"><span class="text-emerald-deep font-bold text-xl">&check;</span><span>Opportunities for meaningful career growth.</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Job Descriptions -->
+                        <h2 class="text-3xl font-bold text-charcoal text-center mb-8 font-display">Current Opportunities</h2>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="p-6 bg-neutral-white rounded-2xl shadow-soft border-t-4 border-emerald-deep">
+                                <h3 class="text-2xl font-bold text-charcoal mb-2 font-display">In Home Caregiver</h3>
+                                <p class="text-base text-charcoal/80">
+                                    The core role of our agency, involving personal care, companionship, light housekeeping, and adherence to personalized care plans. Ideal for those with a strong sense of empathy and professional experience.
+                                </p>
+                            </div>
+                            <div class="p-6 bg-neutral-white rounded-2xl shadow-soft border-t-4 border-emerald-deep">
+                                <h3 class="text-2xl font-bold text-charcoal mb-2 font-display">Respite Care Provider</h3>
+                                <p class="text-base text-charcoal/80">
+                                    Dedicated to providing temporary relief for family caregivers. This role requires flexibility and the ability to seamlessly take over comprehensive care duties for a defined period.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-10 pt-8 border-t border-cream-soft">
+                            <a href="mailto:care@domicicare.com" class="inline-block px-8 py-3 text-lg font-bold rounded-full bg-emerald-deep text-neutral-white shadow-xl shadow-emerald-deep/40 hover:bg-emerald-deep/90 transition duration-300 transform hover:scale-[1.02]">
+                                Apply Now
+                            </a>
+                            <p class="text-base text-charcoal/70 mt-4">
+                                Send your resume and cover letter to <a href="mailto:care@domicicare.com" class="text-emerald-deep hover:underline font-semibold">care@domicicare.com</a>
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            `,
+            'resources': `
+                <section class="bg-neutral-white pt-16 pb-16 md:pt-20 md:pb-20">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <h1 class="text-4xl sm:text-5xl font-extrabold text-charcoal text-center mb-4 font-display">Helpful Resources</h1>
+                        <p class="text-lg text-charcoal/70 text-center mb-12 max-w-4xl mx-auto">
+                            Curated links and guides to support seniors, family members, and caregivers on the journey of aging and long term care.
+                        </p>
+
+                        <div class="space-y-12">
+                            ${renderResourceCategory('Senior Health & Wellness', [
+                                { title: 'National Institute on Aging (NIA)', url: '#' },
+                                { title: 'Understanding Medicare and Medicaid', url: '#' },
+                                { title: 'Local Senior Activity Centers in SC Midlands', url: '#' }
+                            ])}
+                            ${renderResourceCategory('Caregiver Support & Family Services', [
+                                { title: 'Family Caregiver Alliance', url: '#' },
+                                { title: 'Managing Caregiver Burnout Guide', url: '#' },
+                                { title: 'Support Groups for Dementia Families', url: '#' }
+                            ])}
+                            ${renderResourceCategory('Home Safety & Accessibility', [
+                                { title: 'Checklist for Home Safety Audits', url: '#' },
+                                { title: 'Funding Options for Home Modifications', url: '#' },
+                                { title: 'Fall Prevention Strategies', url: '#' }
+                            ])}
+                            ${renderResourceCategory('Legal & Financial Planning', [
+                                { title: 'Estate Planning Basics for Seniors', url: '#' },
+                                { title: 'Veterans Administration (VA) Benefits', url: '#' },
+                                { title: 'Long Term Care Insurance Explained', url: '#' }
+                            ])}
+                        </div>
+                    </div>
+                </section>
+            `,
+            'contact': `
+                <section class="bg-cream-soft pt-16 pb-16 md:pt-20 md:pb-20">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <h1 class="text-4xl sm:text-5xl font-extrabold text-charcoal text-center mb-4 font-display">Contact Us</h1>
+                        <p class="text-lg text-charcoal/70 text-center mb-12 max-w-4xl mx-auto">
+                            Schedule your complimentary, no obligation in home assessment today. We are here to answer all your questions.
+                        </p>
+
+                        <!-- Contact Grid: Order is swapped on mobile to show info first -->
+                        <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
+                            
+                            <!-- Contact Details and Image (Order 1 on mobile, 2 on desktop) -->
+                            <div class="order-1 md:order-2">
+                                <div class="p-6 bg-neutral-white rounded-3xl shadow-soft border border-cream-soft mb-8">
+                                    <h2 class="text-2xl font-bold text-charcoal mb-5 font-display">Our Information</h2>
+                                    <div class="space-y-6 text-base">
+                                        <div class="flex items-start space-x-4">
+                                            <div class="text-emerald-deep pt-1">${getIconSVG('phone', 24)}</div>
+                                            <div>
+                                                <span class="font-semibold text-charcoal">Phone:</span>
+                                                <p><a href="tel:8032239110" class="text-charcoal/80 hover:text-emerald-deep">(803) 223-9110</a></p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start space-x-4">
+                                            <div class="text-emerald-deep pt-1">${getIconSVG('mail', 24)}</div>
+                                            <div>
+                                                <span class="font-semibold text-charcoal">Email:</span>
+                                                <p><a href="mailto:info@domicicare.com" class="text-charcoal/80 hover:text-emerald-deep">info@domicicare.com</a></p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start space-x-4">
+                                            <div class="text-emerald-deep pt-1">${getIconSVG('map-pin', 24)}</div>
+                                            <div>
+                                                <span class="font-semibold text-charcoal">Address:</span>
+                                                <p class="text-charcoal/80">9600 Two Notch Road, Suite 5</p>
+                                                <p class="text-charcoal/80">Columbia, South Carolina 29223</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Image Placeholder for Contact Section -->
+                                <div class="relative h-48 rounded-xl overflow-hidden shadow-xl shadow-charcoal/10">
+                                    <img src="https://i.ibb.co.com/mrdQRcTG/Screenshot-2025-11-16-165306.jpg" alt="Local map for office location" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x400/2B2B2B/FFFFFF?text=Office+Location';" />
+                                    <div class="absolute inset-0 bg-emerald-deep/10"></div>
+                                </div>
+                            </div>
+
+                            <!-- Contact Form (Order 2 on mobile, 1 on desktop) -->
+                            <div class="bg-neutral-white p-6 sm:p-8 rounded-3xl shadow-premium border border-emerald-deep/10 order-2 md:order-1">
+                                <h2 class="text-2xl font-bold text-emerald-deep mb-5 font-display">Schedule Your Complimentary Assessment</h2>
+                                <form id="contact-form" class="space-y-6">
+                                    <div>
+                                        <label for="name" class="block text-sm font-medium text-charcoal/80 mb-1">Full Name</label>
+                                        <input type="text" id="name" name="name" required
+                                                class="w-full px-4 py-3 border border-cream-soft rounded-lg focus:ring-2 focus:ring-emerald-deep/50 focus:border-emerald-deep/50 transition duration-150 bg-cream-soft/50 text-charcoal text-base"
+                                                placeholder="Your Name">
+                                    </div>
+                                    <div class="grid sm:grid-cols-2 gap-4 sm:gap-6">
+                                        <div>
+                                            <label for="phone" class="block text-sm font-medium text-charcoal/80 mb-1">Phone Number</label>
+                                            <input type="tel" id="phone" name="phone" required
+                                                    class="w-full px-4 py-3 border border-cream-soft rounded-lg focus:ring-2 focus:ring-emerald-deep/50 focus:border-emerald-deep/50 transition duration-150 bg-cream-soft/50 text-charcoal text-base"
+                                                    placeholder="(803) 555-1234">
+                                        </div>
+                                        <div>
+                                            <label for="email" class="block text-sm font-medium text-charcoal/80 mb-1">Email Address</label>
+                                            <input type="email" id="email" name="email" required
+                                                    class="w-full px-4 py-3 border border-cream-soft rounded-lg focus:ring-2 focus:ring-emerald-deep/50 focus:border-emerald-deep/50 transition duration-150 bg-cream-soft/50 text-charcoal text-base"
+                                                    placeholder="name@example.com">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label for="message" class="block text-sm font-medium text-charcoal/80 mb-1">Tell Us About Your Needs</label>
+                                        <textarea id="message" name="message" rows="4" required
+                                                    class="w-full px-4 py-3 border border-cream-soft rounded-lg focus:ring-2 focus:ring-emerald-deep/50 focus:border-emerald-deep/50 transition duration-150 bg-cream-soft/50 text-charcoal text-base"
+                                                    placeholder="What type of care are you seeking?"></textarea>
+                                    </div>
+                                    <button type="submit" id="submit-btn" class="w-full px-6 py-3 text-base font-bold rounded-xl bg-emerald-deep text-neutral-white shadow-xl shadow-emerald-deep/40 hover:bg-emerald-deep/90 transition duration-300 transform hover:scale-[1.01]">
+                                        Schedule Your Complimentary Assessment
+                                    </button>
+                                </form>
+                                <!-- Success Message Box (Hidden by default) -->
+                                <div id="success-message" class="hidden mt-6 p-4 bg-emerald-deep/10 text-emerald-deep font-semibold rounded-lg border border-emerald-deep">
+                                    Thank you! Your request has been sent successfully. A DOMICICARE specialist will contact you shortly.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `
+        };
+
+        // --- Routing and Initialization ---
+
+        function navigate(page) {
+            // Check if the page contains a hash fragment (e.g., '#services#errands')
+            const parts = page.split('#');
+            const targetPage = parts[0];
+            const targetHash = parts[1] ? '#' + parts[1] : '';
+
+            window.location.hash = targetPage;
+            renderPage(targetPage, targetHash);
+            
+            // Close mobile menu on navigation
+            const menu = document.getElementById('mobile-menu');
+            if (!menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+            }
+        }
+
+        function renderPage(page, hash = '') {
+            const content = pageTemplates[page] || pageTemplates['home'];
+            document.getElementById('page-content').innerHTML = content;
+            window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top of page load
+
+            // Attach form listener only on the contact page
+            if (page === 'contact') {
+                attachContactFormListener();
+            }
+
+            // Scroll to hash ID after content load, especially for service links
+            if (hash) {
+                // Remove existing hash to prevent double scroll/glitch, then add it back
+                const currentHash = window.location.hash;
+                window.location.hash = currentHash.split('#')[0]; 
+                
+                setTimeout(() => {
+                    const targetElement = document.getElementById(hash.substring(1));
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }, 100); // Small delay to allow content render
+            }
+        }
+
+        function attachContactFormListener() {
+            const form = document.getElementById('contact-form');
+            const successMessage = document.getElementById('success-message');
+            const submitBtn = document.getElementById('submit-btn');
+
+            if (form) {
+                form.addEventListener('submit', function(event) {
+                    event.preventDefault();
+                    
+                    // Simulate form submission
+                    submitBtn.textContent = 'Sending...';
+                    submitBtn.disabled = true;
+
+                    setTimeout(() => {
+                        form.reset();
+                        successMessage.classList.remove('hidden');
+                        submitBtn.textContent = 'Request Sent!';
+                        submitBtn.disabled = true;
+
+                        // Reset button after a delay
+                        setTimeout(() => {
+                            submitBtn.textContent = 'Schedule Your Complimentary Assessment';
+                            submitBtn.disabled = false;
+                            successMessage.classList.add('hidden');
+                        }, 5000);
+
+                    }, 1500); // Simulate API call delay
+                });
+            }
+        }
+
+        // --- Event Listeners ---
+        
+        // Initial load and hash change listener
+        window.addEventListener('hashchange', () => {
+            // Re parse the hash to handle nested fragments (e.g., #services#errands)
+            const fullHash = window.location.hash.substring(1);
+            const parts = fullHash.split('#');
+            const page = parts[0] || 'home';
+            const hash = parts.length > 1 ? '#' + parts[1] : '';
+            
+            renderPage(page, hash);
+        });
+
+        window.onload = function() {
+            const fullHash = window.location.hash.substring(1);
+            const parts = fullHash.split('#');
+            const initialPage = parts[0] || 'home';
+            const initialHash = parts.length > 1 ? '#' + parts[1] : '';
+
+            renderPage(initialPage, initialHash);
+        };
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
